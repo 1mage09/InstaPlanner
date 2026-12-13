@@ -1,0 +1,6 @@
+{
+  "name": "Instagram Audit & Content Planner",
+  "description": "Audit any Instagram professional account using profile details, post exports, or screenshots, and generate an actionable content calendar and production planner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

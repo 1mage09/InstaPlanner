@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --accent: #c9bdfb;
+    --accent-hover: #b8a7f8;
+    --accent-fg: #1e1b2e;
+    --accent-soft: rgba(192, 176, 250, 0.22);
+    --accent-border: rgba(154, 134, 232, 0.45);
+    --accent-text: #5b47b8;
+  }
+
+  .dark {
+    --accent-soft: rgba(185, 168, 248, 0.16);
+    --accent-border: rgba(185, 168, 248, 0.35);
+    --accent-text: #c9bdfb;
+  }
+
+  body {
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, code, pre, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom utility classes powered by user-selected pastel accent */
+.bg-accent {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+.bg-accent:hover {
+  background-color: var(--accent-hover);
+}
+.bg-accent-soft {
+  background-color: var(--accent-soft);
+}
+.text-accent {
+  color: var(--accent-text);
+}
+.border-accent {
+  border-color: var(--accent-border);
+}
+.ring-accent:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
